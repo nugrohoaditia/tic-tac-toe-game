@@ -21,7 +21,6 @@ export default function Home() {
  }
  const status = game.winner ? `Player ${game.winner} wins!` : game.draw ? "It's a draw!" : `Player ${game.turn}'s turn`;
  return <main className="shell mx-auto">
- <header className="header"><span className="brand-mark" aria-hidden="true">âœ³</span><span>The little game club</span><span className="header-right">A game for two</span></header>
  <div className="intro"><p className="intro-note">A little friendly competition</p><h1>Tic tac toe<span>.</span></h1><p>Two players. Nine squares. Your move.</p></div>
  <div className="game-layout"><section className="board-section" aria-label="Game board"><div className="board-top"><span>The game board</span><span>3 x 3</span></div>
  <div className="board" role="group" aria-label="Tic tac toe board">{game.board.map((mark, index) => <button key={index} type="button" className={`square ${mark === "X" ? "mark-x" : "mark-o"} ${game.line?.includes(index) ? "winning" : ""}`} aria-label={`Row ${Math.floor(index / 3) + 1}, column ${index % 3 + 1}: ${mark || "empty"}`} aria-disabled={Boolean(mark || game.winner || game.draw)} onClick={() => move(index, Date.now())}>{mark}</button>)}</div><p className="board-hint">Take turns. Make a line. Have fun.</p></section>
