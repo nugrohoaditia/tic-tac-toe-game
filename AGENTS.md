@@ -13,6 +13,7 @@ The App Router serves one page. The client component dispatches actions to the p
 - A finished round increments exactly one score once.
 - New game preserves scores; reset all resets board and scores.
 - Do not mutate the existing state or the shared initial state.
+- The win dialog appears only for a winner. Its round time runs from the first valid move to the winning move; resets discard the previous start time. Dismissing the dialog does not reset the game.
 
 ## UI and accessibility
 Keep the board operable with keyboard and pointer. Each native button has a row, column, and current value as its accessible name. The status is a polite live region. Focus must remain visible. Respect reduced motion, use compositor-friendly animation and maintain usable touch targets. Keep all content usable at narrow viewport widths. Do not use color as the sole indicator of player identity or result.

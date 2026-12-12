@@ -5,6 +5,8 @@ A two-player local tic-tac-toe game built with Next.js, React, TypeScript and Ta
 ## Play
 Players share one device and alternate placing X and O. Three in a row wins; a full board without a winner is a draw. New game clears the board and keeps scores. Reset all clears both. Scores live in memory and reset when the page is refreshed or closed.
 
+After a win, a dialog celebrates the winner with confetti and displays the round time, measured from the first valid move to the winning move. Play again keeps the scores; Reset all clears them. View board or Escape dismisses the dialog without changing the result. Confetti is omitted when reduced motion is enabled.
+
 ## Development
 Use Node.js 24 or newer and npm.
 
