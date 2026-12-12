@@ -36,7 +36,6 @@ button:active { transform:scale(.98); }
 .win-dialog { position:fixed; width:min(480px,calc(100% - 32px)); max-height:calc(100% - 32px); padding:0; border:0; border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 24px 80px var(--backdrop); overscroll-behavior:contain; }
 .win-dialog::backdrop { background:var(--backdrop); overflow:hidden; overscroll-behavior:contain; }
 .win-content { position:relative; z-index:1; padding:36px; text-align:center; }
-.win-kicker { color:var(--accent); font-size:14px; font-weight:700; margin:0 0 16px; }
 .winner-mark { display:grid; place-items:center; margin:0 auto 20px; width:80px; height:80px; border-radius:50%; background:var(--board); font:700 52px/1 var(--display); }
 .win-content h2 { margin:0; font:700 clamp(36px,7vw,52px)/1 var(--display); letter-spacing:-.04em; }
 .win-description { color:var(--muted); margin:12px 0 24px; }
