@@ -20,7 +20,7 @@ export function WinDialog({ winner, elapsed, onRestart }: Props) {
  const duration = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
  return <dialog ref={dialog} className="win-dialog" aria-labelledby="win-title" aria-describedby="win-description">
   {winner && <>
-   <div className="confetti" aria-hidden="true">{Array.from({ length: 48 }, (_, i) => <span key={i} className={`confetti-piece confetti-color-${i % 4}`} style={{ "--position": `${(i * 37) % 100}%`, "--delay": `${(i % 8) * 0.12}s`, "--drift": `${(i % 5 - 2) * 28}px`, "--spin": `${(i % 2 ? 1 : -1) * (360 + (i % 3) * 180)}deg` } as CSSProperties} />)}</div>
+   <div className="confetti" aria-hidden="true">{Array.from({ length: 72 }, (_, i) => <span key={i} className={`confetti-piece confetti-color-${i % 4}`} style={{ "--position": `${(i * 37) % 100}%`, "--delay": `${(i % 8) * 0.12}s`, "--drift": `${(i % 5 - 2) * 28}px`, "--spin": `${(i % 2 ? 1 : -1) * (360 + (i % 3) * 180)}deg` } as CSSProperties} />)}</div>
    <div className="win-content">
     <div className={`winner-mark ${winner === "X" ? "mark-x" : "mark-o"}`} aria-hidden="true">{winner}</div>
     <h2 id="win-title">Player {winner} wins!</h2>
