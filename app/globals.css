@@ -31,7 +31,7 @@ button:active { transform:scale(.98); }
 .square:focus-visible { outline-color:var(--white); outline-offset:-5px; }
 .scores .mark-x, .scores .mark-o { color:var(--ink); }
 
-.win-dialog { position:fixed; width:min(480px,calc(100% - 32px)); max-height:calc(100% - 32px); padding:0; border:0; border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 24px 80px var(--backdrop); overscroll-behavior:contain; }
+.win-dialog { position:fixed; inset:0; margin:auto; width:min(480px,calc(100% - 32px)); max-height:calc(100% - 32px); padding:0; border:0; border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 24px 80px var(--backdrop); overscroll-behavior:contain; }
 .win-dialog::backdrop { background:var(--backdrop); overflow:hidden; overscroll-behavior:contain; }
 .win-content { position:relative; z-index:1; padding:36px; text-align:center; }
 .winner-mark { display:grid; place-items:center; margin:0 auto 20px; width:80px; height:80px; border-radius:50%; background:var(--board); font:700 52px/1 var(--display); }
