@@ -1,7 +1,7 @@
 /* Hallmark Â· shape: app screen Â· genre: playful Â· theme: custom Â· signature: game board Â· v2.0.0 */
 /* Critique: Keep the board prominent, controls clear, and motion secondary to play. */
 @import "tailwindcss";
-:root { --paper:#f5f1e8; --ink:#222a22; --muted:#687166; --line:#d6d7c9; --board:#243e35; --board-line:#789186; --white:#fffdf5; --x:#f2bf52; --o:#f1987c; --accent:#a13d22; --focus:#1a5bd5; --backdrop:rgb(18 31 25 / .76); --font:Arial,Helvetica,sans-serif; --display:Georgia,serif; }
+:root { --paper:#f5f1e8; --ink:#222a22; --muted:#687166; --line:#d6d7c9; --board:#243e35; --board-line:#789186; --white:#fffdf5; --x:#f2bf52; --o:#f1987c; --accent:#a13d22; --focus:#1a5bd5; --backdrop:rgb(18 31 25 / .76); --font:var(--font-nunito),Arial,sans-serif; --display:var(--font); }
 * { box-sizing:border-box; } html,body { margin:0; overflow-x:clip; } body { background:var(--paper); color:var(--ink); font-family:var(--font); }
 body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 85% 15%,var(--white),transparent 35%); }
 button { font:inherit; cursor:pointer; } button:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
