@@ -1,69 +1,15 @@
-import Image from "next/image";
-
+"use client";
+import { useReducer } from "react";
+import { initialState, reducer } from "@/lib/game";
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+ const [game, dispatch] = useReducer(reducer, initialState);
+ const status = game.winner ? `Player ${game.winner} wins!` : game.draw ? "It's a draw!" : `Player ${game.turn}'s turn`;
+ return <main className="shell">
+ <header className="header"><span className="brand-mark" aria-hidden="true">âœ³</span><span>The little game club</span><span className="header-right">A game for two</span></header>
+ <div className="intro"><p className="intro-note">A little friendly competition</p><h1>Tic tac toe<span>.</span></h1><p>Two players. Nine squares. Your move.</p></div>
+ <div className="game-layout"><section className="board-section" aria-label="Game board"><div className="board-top"><span>The game board</span><span>3 x 3</span></div>
+ <div className="board" role="group" aria-label="Tic tac toe board">{game.board.map((mark, index) => <button key={index} type="button" className={`square ${mark === "X" ? "mark-x" : "mark-o"} ${game.line?.includes(index) ? "winning" : ""}`} aria-label={`Row ${Math.floor(index / 3) + 1}, column ${index % 3 + 1}: ${mark || "empty"}`} aria-disabled={Boolean(mark || game.winner || game.draw)} onClick={() => dispatch({ type: "move", index })}>{mark}</button>)}</div><p className="board-hint">Take turns. Make a line. Have fun.</p></section>
+ <aside className="sidebar" aria-label="Game information"><div className="turn-block"><p className="section-label">Right now</p><p className="turn-status" role="status" aria-live="polite">{status}</p><p className="turn-hint">{game.winner || game.draw ? "Ready for another round?" : "Pick an empty square to play."}</p></div>
+ <div className="score-block"><div className="score-heading"><h2>Scoreboard</h2><span>This session</span></div><div className="scores"><div><span className="score-icon mark-x">X</span><span>Player X</span><strong>{game.scores.X}</strong></div><div><span className="score-icon score-draw">D</span><span>Draws</span><strong>{game.scores.draw}</strong></div><div><span className="score-icon mark-o">O</span><span>Player O</span><strong>{game.scores.O}</strong></div></div></div>
+ <div className="actions"><button className="primary" onClick={() => dispatch({ type: "new" })}>New game </button><button className="secondary" onClick={() => dispatch({ type: "reset" })}>Reset all</button></div><p className="session-note">Scores stay until you refresh or leave.</p></aside></div><footer><span>Made for playing together</span><span>Good game, always.</span></footer></main>;
 }

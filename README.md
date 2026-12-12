@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tic tac toe
 
-## Getting Started
+A two-player local tic-tac-toe game built with Next.js, React, TypeScript and Tailwind CSS.
 
-First, run the development server:
+## Play
+Players share one device and alternate placing X and O. Three in a row wins; a full board without a winner is a draw. New game clears the board and keeps scores. Reset all clears both. Scores live in memory and reset when the page is refreshed or closed.
+
+## Development
+Use Node.js 24 or newer and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. No environment variables or external services are required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
+```bash
+npm run lint
+npm run test
+npm run build
+```
+The tests cover all winning lines, draws, invalid and occupied positions, moves after completion, scoring and reset behavior. Check keyboard navigation, narrow screens and reduced motion in a browser as well.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
+Import the public repository into Vercel, keep the detected Next.js defaults, and deploy. There are no secrets or environment variables. A custom vercel.app domain can be assigned in the project domain settings if available.
 
-## Learn More
+## Project layout
+- `app/page.tsx`: interactive game screen.
+- `app/globals.css`: design tokens, responsive layout and motion.
+- `app/layout.tsx`: document shell and metadata.
+- `lib/game.ts`: pure game reducer and rules.
+- `tests/game.test.ts`: behavior and negative tests.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [AGENTS.md](AGENTS.md) for maintenance guidance.
